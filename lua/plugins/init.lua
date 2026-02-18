@@ -89,6 +89,7 @@ Plug('ThePrimeagen/harpoon', { ['branch'] = 'harpoon2' })
 
 -- TMUX Navigation binding
 Plug('christoomey/vim-tmux-navigator')
+Plug('folke/zen-mode.nvim')
 
 vim.call('plug#end')
 

@@ -12,6 +12,7 @@ vim.lsp.config('*', {
     root_markers = { '.git' },
 })
 
+vim.lsp.inlay_hint.enable(true);
 
 local vim_config_path = vim.fn.stdpath("config")
 local lsp_path = vim_config_path .. "/lua/config/lsp"
