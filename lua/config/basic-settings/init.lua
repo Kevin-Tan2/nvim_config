@@ -46,52 +46,52 @@ vim.opt.formatoptions:remove('l')
 -- Settings to ease of use for :find to search files within subdirectories 
 -- Gives better auto complete suggestion
 -- refer to https://dev.to/khalil_chermiti_096af98ea/neovim-grepping-and-file-search-without-plugins-3ned
-vim.opt.path:append("**")
-vim.opt.wildignore:append({
-    "*/node_modules/*",
-    "*/dist/*",
-    "*/build/*",
-    "*/target/*",
-    "*/.git/*",
-    "*/.venv/*",
-})
-vim.opt.wildmenu = true
-vim.opt.wildmode = "longest:full,full"
+--vim.opt.path:append("**")
+--vim.opt.wildignore:append({
+--    "*/node_modules/*",
+--    "*/dist/*",
+--    "*/build/*",
+--    "*/target/*",
+--    "*/.git/*",
+--    "*/.venv/*",
+--})
+--vim.opt.wildmenu = true
+--vim.opt.wildmode = "longest:full,full"
 
--- Following script are generated from Google Overview AI
-function _G.RgFind(cmdarg, _cmdcomplete)
-  local res = vim.system({
-    'rg',
-    '--no-config',
-    '--files',
-    '--color=never',
-    '--hidden',
-    '--glob', '!.git/*',
-    '--glob', '!build/*',
-  }, {
-    text = true,
-    cwd = vim.uv.cwd(),
-  }):wait()
-
-  -- Temporarily notify if rg still emits an error
-  if res.code ~= 0 and res.stderr ~= '' then
-    vim.notify(res.stderr, vim.log.levels.WARN)
-  end
-
-  if not res.stdout or res.stdout == '' then
-    return {}
-  end
-
-  local fnames = vim.split(res.stdout, '\n', { trimempty = true })
-
-  if cmdarg == '' then
-    return fnames
-  end
-
-  return vim.fn.matchfuzzy(fnames, cmdarg)
-end
-
-vim.o.findfunc = 'v:lua.RgFind'
+---- Following script are generated from Google Overview AI
+--function _G.RgFind(cmdarg, _cmdcomplete)
+--  local res = vim.system({
+--    'rg',
+--    '--no-config',
+--    '--files',
+--    '--color=never',
+--    '--hidden',
+--    '--glob', '!.git/*',
+--    '--glob', '!build/*',
+--  }, {
+--    text = true,
+--    cwd = vim.uv.cwd(),
+--  }):wait()
+--
+--  -- Temporarily notify if rg still emits an error
+--  if res.code ~= 0 and res.stderr ~= '' then
+--    vim.notify(res.stderr, vim.log.levels.WARN)
+--  end
+--
+--  if not res.stdout or res.stdout == '' then
+--    return {}
+--  end
+--
+--  local fnames = vim.split(res.stdout, '\n', { trimempty = true })
+--
+--  if cmdarg == '' then
+--    return fnames
+--  end
+--
+--  return vim.fn.matchfuzzy(fnames, cmdarg)
+--end
+--
+--vim.o.findfunc = 'v:lua.RgFind'
 
 
 
